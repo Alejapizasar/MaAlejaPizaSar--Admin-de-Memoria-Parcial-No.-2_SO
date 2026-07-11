@@ -1,0 +1,27 @@
+services:
+
+  # ------------------------------------------------------------
+  # Backend en C++ (Crow) — expone la API de los dos simuladores.
+  # ------------------------------------------------------------
+  backend:
+    build:
+      context: ./Backend       # la carpeta Backend/ es la raíz de este build
+      dockerfile: Dockerfile
+    container_name: memsim_backend
+    ports:
+      - "18080:18080"          # tu_computador:18080 -> contenedor:18080
+    restart: unless-stopped
+
+  # ------------------------------------------------------------
+  # Frontend estático (HTML/CSS/JS), servido por nginx.
+  # ------------------------------------------------------------
+  frontend:
+    build:
+      context: ./Frontend       # la carpeta Frontend/ es la raíz de este build
+      dockerfile: Dockerfile
+    container_name: memsim_frontend
+    ports:
+      - "8080:80"                # tu_computador:8080 -> contenedor:80 (nginx)
+    depends_on:
+      - backend
+    restart: unless-stopped

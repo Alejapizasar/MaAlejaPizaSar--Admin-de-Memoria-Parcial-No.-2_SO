@@ -1,0 +1,53 @@
+# =========================
+# Backend
+# =========================
+
+Backend/build/
+Backend/server
+Backend/server.exe
+
+# Objetos compilados
+*.o
+*.obj
+*.exe
+*.out
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# =========================
+# Frontend
+# =========================
+
+Frontend/node_modules/
+Frontend/dist/
+
+# =========================
+# Visual Studio Code
+# =========================
+
+.vscode/
+
+# =========================
+# Visual Studio
+# =========================
+
+.vs/
+
+# =========================
+# Archivos del sistema
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+
+*.log
+npm-debug.log*

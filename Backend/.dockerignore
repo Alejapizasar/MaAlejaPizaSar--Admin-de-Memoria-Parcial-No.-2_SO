@@ -1,0 +1,11 @@
+# Tu carpeta build/ tiene binarios de Windows (.exe, .o) que no sirven
+# dentro del contenedor Linux; además, Docker los va a recompilar de cero.
+build/
+
+# Archivos de prueba sueltos en la raíz de Backend/: no forman parte
+# del servidor final.
+test_*.cpp
+
+# Metadatos de Git, no aportan nada dentro del contenedor.
+.git/
+.gitignore

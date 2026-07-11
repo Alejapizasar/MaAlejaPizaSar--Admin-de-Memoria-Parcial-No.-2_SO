@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Memory Maps</title>
+
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+
+    <h1>Memory Maps</h1>
+
+
+    <p>
+        Simulador de Administración de Memoria
+    </p>
+
+
+</header>
+
+
+
+
+
+<main class="container">
+
+
+
+<nav class="tabs">
+
+
+    <button id="memoryTab" class="tab active">
+
+        Memoria Dinámica
+
+    </button>
+
+
+
+
+    <button id="pagingTab" class="tab">
+
+        Paginación
+
+    </button>
+
+
+</nav>
+
+
+
+
+
+
+<!-- =========================
+     MEMORIA DINÁMICA
+========================= -->
+
+
+<section id="memoryView" class="content">
+
+
+
+<aside class="controls">
+
+
+<h2>Memoria Dinámica</h2>
+
+
+
+
+<div class="card">
+
+
+    <h3>Inicializar Memoria</h3>
+
+
+    <label>
+
+        Tamaño total (KB)
+
+    </label>
+
+
+    <input
+        type="number"
+        id="totalMemory"
+        placeholder="1024">
+
+
+    <button id="initMemoryBtn">
+
+        Inicializar
+
+    </button>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+    <h3>Crear Proceso</h3>
+
+
+
+    <label>
+
+        ID
+
+    </label>
+
+
+    <input
+        type="number"
+        id="processId">
+
+
+
+
+
+    <label>
+
+        Tamaño (KB)
+
+    </label>
+
+
+    <input
+        type="number"
+        id="processSize">
+
+
+
+
+
+    <label>
+
+        Algoritmo
+
+    </label>
+
+
+
+    <select id="algorithm">
+
+
+        <option value="FIRST_FIT">
+
+            First Fit
+
+        </option>
+
+
+        <option value="BEST_FIT">
+
+            Best Fit
+
+        </option>
+
+
+        <option value="WORST_FIT">
+
+            Worst Fit
+
+        </option>
+
+
+    </select>
+
+
+
+
+    <button id="createProcessBtn">
+
+        Crear proceso
+
+    </button>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+    <h3>Liberar Proceso</h3>
+
+
+
+    <label>
+
+        ID del proceso
+
+    </label>
+
+
+    <input
+        type="number"
+        id="freeProcessId">
+
+
+
+
+    <button id="freeProcessBtn">
+
+        Liberar
+
+    </button>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+    <button id="resetMemoryBtn">
+
+        Reiniciar simulación
+
+    </button>
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+<section class="viewer">
+
+
+<h2>Estado de la Memoria</h2>
+
+
+
+<div id="memorySummary">
+
+
+    <p>Total: --</p>
+
+    <p>Usada: --</p>
+
+    <p>Libre: --</p>
+
+    <p>Fragmentación: --</p>
+
+
+</div>
+
+
+
+
+
+<h3>Mapa de Memoria</h3>
+
+
+
+<div id="memoryMap">
+
+
+</div>
+
+
+
+
+
+<h3>Bloques</h3>
+
+
+
+<table id="blocksTable">
+
+
+<thead>
+
+
+<tr>
+
+<th>Inicio</th>
+
+<th>Tamaño</th>
+
+<th>Estado</th>
+
+<th>Proceso</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody>
+
+
+</tbody>
+
+
+</table>
+
+
+
+</section>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+        PAGINACIÓN
+========================= -->
+
+
+<section id="pagingView" class="content" style="display:none;">
+
+
+
+<aside class="controls">
+
+
+<h2>Paginación</h2>
+
+
+
+
+
+<div class="card">
+
+
+<h3>Inicializar Paginación</h3>
+
+
+<label>
+Memoria física (KB)
+</label>
+
+
+<input
+type="number"
+id="physicalMemory"
+placeholder="1024">
+
+
+
+<label>
+Memoria virtual (KB)
+</label>
+
+
+<input
+type="number"
+id="virtualMemory"
+placeholder="4096">
+
+
+
+<label>
+Tamaño página (KB)
+</label>
+
+
+<input
+type="number"
+id="pageSize"
+placeholder="64">
+
+
+
+<button id="initPagingBtn">
+
+Inicializar paginación
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>Cargar página</h3>
+
+
+<input
+type="number"
+id="pageNumber"
+placeholder="Número página">
+
+
+
+<button id="loadPageBtn">
+
+Cargar
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>Descargar página</h3>
+
+
+<input
+type="number"
+id="unloadPageNumber">
+
+
+
+<button id="unloadPageBtn">
+
+Descargar
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>Traducir dirección</h3>
+
+
+<input
+type="number"
+id="virtualAddress"
+placeholder="Dirección virtual (ejemplo: 330)">
+
+
+
+<button id="translateBtn">
+
+Traducir
+
+</button>
+
+
+
+<div id="translationResult">
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<button id="resetPagingBtn">
+
+Reiniciar paginación
+
+</button>
+
+
+</div>
+
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<section class="viewer">
+
+
+<h2>Estado de Paginación</h2>
+
+
+
+<div id="pagingSummary">
+
+</div>
+
+
+<h3>Mapa de Marcos</h3>
+
+<div id="pagingMap">
+
+</div>
+
+<h3>Marcos</h3>
+
+<table id="framesTable">
+
+<thead>
+
+
+<tr>
+
+<th>Marco</th>
+
+<th>Ocupado</th>
+
+<th>Página</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody>
+
+
+</tbody>
+
+
+</table>
+
+
+
+
+
+
+
+
+<h3>Tabla de páginas</h3>
+
+
+
+<table id="pageTable">
+
+
+<thead>
+
+
+<tr>
+
+<th>Página</th>
+
+<th>Presente</th>
+
+<th>Marco</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody>
+
+
+</tbody>
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<footer class="legend">
+
+
+<h3>Leyenda</h3>
+
+
+
+<div class="legend-items">
+
+
+<div>
+🟧 Memoria ocupada
+</div>
+
+
+
+<div>
+🟩 Memoria libre
+</div>
+
+
+</div>
+
+
+</footer>
+
+
+
+
+
+
+</main>
+
+
+
+
+
+
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/process.js"></script>
+<script src="js/paging.js"></script>
+<script src="js/tabs.js"></script>
+
+</body>
+
+
+</html>
+
