@@ -255,19 +255,19 @@ Se validan:
 ## Memoria Dinámica
 
 ```markdown
-![Memoria dinámica](docs/capturas/memoria.png)
+![Memoria dinámica](docs/capturas/memoria.JPG)
 ```
 
 ## Paginación
 
 ```markdown
-![Paginación](docs/capturas/paginacion.png)
+![Paginación](docs/capturas/paginacion.JPG)
 ```
 
 ## Traducción paso a paso
 
 ```markdown
-![Traducción](docs/capturas/paginacion.png)
+![Traducción](docs/capturas/paginacion.JPG)
 ```
 
 ---
